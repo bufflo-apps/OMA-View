@@ -1,0 +1,13 @@
+[package]
+name = "omaview-core"
+version = "0.5.0"
+edition = "2021"
+description = "OMA-View core logic (folder scan, thumbnail cache, EXIF, file ops)"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "bmp"] }
+base64 = "0.22"
+
+[dev-dependencies]
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }

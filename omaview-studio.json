@@ -1,0 +1,70 @@
+{
+  "apps": [
+    {
+      "id": "omaview",
+      "name": "OMA-View",
+      "kind": "desktop",
+      "latest": "v5",
+      "zip_prefix": "omaview",
+      "design": "ACDSee-style image viewer: left drives+folder tree + thumbnail grid + preview, single-image view with filmstrip, print layout sheet, batch convert. Rust+Tauri, 10 themes, English default / Korean saved.",
+      "features": [
+        "Drives/mounts sidebar (real mounts, Home, /mnt, /media) + path input jump",
+        "Folder tree rooted at / (all drives), drive click expands tree to that folder, hidden-folder toggle, up button",
+        "Folder tree, favorites, thumbnail grid (size/sort/multi-select), preview + EXIF",
+        "Large view with filmstrip, zoom/fit/100%, pan, rotate, slideshow, fullscreen (F11)",
+        "Scan folder with sub-folders: image count/bytes/per-format, progress + cancel",
+        "Search by name/format/date/size with sub-folders, results in grid, progress + cancel",
+        "Thumbnail cache: stats, clear, limit setting, pre-build current folder",
+        "Print layout: full page / contact sheet 4/9/12/20, paper/orientation/copies",
+        "Batch convert: resize, jpg/png/webp, watermark, never overwrites originals",
+        "Copy/move/trash/rename/new folder with progress popup",
+        "Common progress/status card: start card with current item, real count + % (indeterminate when unknown, no fake %), done notice + close, failed notice stays until closed"
+      ],
+      "memo": "OneMoreApp public name OMA-View. v3 2026-12-22 fixes folder tree showing only home subfolders; PC build/run not yet confirmed. v4 2026-12-23 common progress/status card; PC build/run not yet confirmed.",
+      "links": [],
+      "github": "",
+      "site": "",
+      "versions": [
+        {
+          "version": "v1",
+          "date": "2026-12-22",
+          "note": "First version: browse grid + preview/EXIF, viewer + filmstrip, print layout, batch convert (resize/format/watermark), file ops with progress popup, 10 themes, EN/KO.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v2",
+          "date": "2026-12-22",
+          "note": "Drives/mounts sidebar + path jump, fullscreen viewer/slideshow (F11/Esc), folder scan with sub-folders (count/bytes/per-format, progress+cancel), search name/format/date/size, thumbnail cache stats/clear/limit/pre-build.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v3",
+          "date": "2026-12-22",
+          "note": "Folder tree rooted at / instead of home (home stays in favorites); clicking a drive/favorite/path expands the tree down to that folder; hidden-folder toggle (saved); up-to-parent button in sidebar, disabled at root.",
+          "blocked": false,
+          "status": "이전",
+          "memo": ""
+        },
+        {
+          "version": "v4",
+          "date": "2026-12-23",
+          "note": "Common progress/status card: existing job popups (copy/move/trash/rename/batch convert/print/scan/search/cache) now use the shared pastel-caramel card with current item, real count + % (indeterminate when total is unknown), done auto-close and failed-stays-until-closed; folder list loading also shows start/done/failed.",
+          "blocked": false,
+          "status": "최신",
+          "memo": ""
+        },
+        {
+          "version": "v5",
+          "date": "2026-12-24",
+          "note": "Display name unified to OMA-View (OMA- distribution naming). No functional change."
+        }
+      ],
+      "last_run_method": "",
+      "alarm_seen_version": ""
+    }
+  ]
+}

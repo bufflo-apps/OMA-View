@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en" data-theme="dark-gray">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OMA-View</title>
+<link rel="stylesheet" href="themes.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="progress.css">
+</head>
+<body>
+<header id="topbar">
+  <div class="brand">OMA <b>View</b><span id="demoBadge" class="badge hidden">DEMO</span></div>
+  <nav class="tabs">
+    <button id="tabBrowse" class="tab active" data-i18n="browse">Browse</button>
+    <button id="tabView" class="tab" data-i18n="view">View</button>
+    <button id="tabPrint" class="tab" data-i18n="print">Print</button>
+  </nav>
+  <div class="pathbar"><input id="pathInput" type="text" spellcheck="false" title="Path"><button id="pathGo" data-i18n="go">Go</button></div>
+  <input id="filter" type="search" data-i18n-ph="filter" placeholder="Filter">
+  <select id="sortSel" title="Sort">
+    <option value="name" data-i18n="sortName">Name</option>
+    <option value="date" data-i18n="sortDate">Date</option>
+    <option value="size" data-i18n="sortSize">Size</option>
+  </select>
+  <button id="sortDir" class="iconbtn" title="Ascending / Descending">↑</button>
+  <label class="thumbctl"><span data-i18n="thumb">Thumb</span>
+    <input id="thumbSize" type="range" min="72" max="280" step="8" value="144">
+  </label>
+  <select id="themeSel" title="Theme"></select>
+  <select id="langSel" title="Language">
+    <option value="en">English</option>
+    <option value="ko">한국어</option>
+  </select>
+</header>
+
+<main id="browseView">
+  <aside id="side">
+    <div class="sideHead" data-i18n="drives">Drives</div>
+    <div id="driveList"></div>
+    <div class="sideHead" data-i18n="favorites">Favorites</div>
+    <div id="favList"></div>
+    <div class="sideHead"><span data-i18n="folders">Folders</span>
+      <label class="miniCheck" title="Show hidden folders"><input id="showHidden" type="checkbox">
+        <span data-i18n="showHidden">Hidden</span></label>
+      <button id="btnUpSide" class="mini" title="Up">⬆</button>
+      <button id="addFav" class="mini" data-i18n="addFav">+ Favorite</button>
+    </div>
+    <div id="tree"></div>
+    <div id="sidePreview">
+      <div class="sideHead" data-i18n="preview">Preview</div>
+      <div id="previewBox"><img id="previewImg" alt=""></div>
+      <div id="previewInfo"></div>
+    </div>
+  </aside>
+  <section id="gridWrap">
+    <div id="gridToolbar">
+      <button id="btnOpenFolder" data-i18n="openFolder">Open folder…</button>
+      <button id="btnUp" data-i18n="up">Up</button>
+      <button id="btnRefresh" data-i18n="refresh">Refresh</button>
+      <span class="sep"></span>
+      <button id="btnCopy" data-i18n="copyTo">Copy to…</button>
+      <button id="btnMove" data-i18n="moveTo">Move to…</button>
+      <button id="btnRename" data-i18n="rename">Rename</button>
+      <button id="btnTrash" data-i18n="trash">Trash</button>
+      <button id="btnMkdir" data-i18n="newFolder">New folder</button>
+      <span class="sep"></span>
+      <button id="btnBatch" data-i18n="batchConvert">Batch convert</button>
+      <span class="sep"></span>
+      <button id="btnSearch" data-i18n="search">Search</button>
+      <button id="btnScan" data-i18n="scan">Scan</button>
+      <button id="btnCache" data-i18n="cache">Cache</button>
+      <button id="btnSlideshow" data-i18n="slideshow">Slideshow</button>
+      <button id="btnPrintSel" data-i18n="printSel">Print selected</button>
+    </div>
+    <div id="grid"></div>
+    <div id="gridEmpty" class="hidden" data-i18n="noImages">No images in this folder.</div>
+  </section>
+</main>
+
+<main id="viewerView" class="hidden">
+  <div id="viewerBar">
+    <button id="vBack" data-i18n="back">← Browse</button>
+    <button id="vPrev">‹</button>
+    <span id="vCounter"></span>
+    <button id="vNext">›</button>
+    <span class="sep"></span>
+    <button id="vZoomOut">−</button>
+    <span id="vZoomLabel">Fit</span>
+    <button id="vZoomIn">+</button>
+    <button id="vFit" data-i18n="fit">Fit</button>
+    <button id="vActual">100%</button>
+    <span class="sep"></span>
+    <button id="vRotL" title="Rotate left">⟲</button>
+    <button id="vRotR" title="Rotate right">⟳</button>
+    <button id="vRotSave" data-i18n="saveRotated">Save rotated copy</button>
+    <span class="sep"></span>
+    <button id="vSlideshow" data-i18n="slideshow">Slideshow</button>
+    <button id="vFullscreen" data-i18n="fullscreen">Fullscreen</button>
+    <span id="vName"></span>
+  </div>
+  <div id="stage"><img id="stageImg" alt="" draggable="false"></div>
+  <div id="filmstrip"></div>
+</main>
+
+<main id="printView" class="hidden">
+  <aside id="printLayouts">
+    <div class="sideHead" data-i18n="printLayout">Print layout</div>
+    <div id="layoutList"></div>
+  </aside>
+  <section id="sheetWrap"><div id="sheet"></div></section>
+  <aside id="printOpts">
+    <div class="sideHead" data-i18n="printOptions">Printer options</div>
+    <label><span data-i18n="paper">Paper size</span>
+      <select id="paperSel">
+        <option value="A4">A4</option>
+        <option value="A3">A3</option>
+        <option value="Letter">Letter</option>
+        <option value="Legal">Legal</option>
+      </select>
+    </label>
+    <label><span data-i18n="orientation">Orientation</span>
+      <select id="orientSel">
+        <option value="portrait" data-i18n="portrait">Portrait</option>
+        <option value="landscape" data-i18n="landscape">Landscape</option>
+      </select>
+    </label>
+    <label><span data-i18n="copies">Copies</span>
+      <input id="copiesIn" type="number" min="1" max="99" value="1">
+    </label>
+    <label class="check"><input id="cropChk" type="checkbox" checked>
+      <span data-i18n="cropFit">Crop to fill cell</span></label>
+    <div id="printInfo"></div>
+    <div class="printBtns">
+      <button id="btnDoPrint" class="primary" data-i18n="print">Print</button>
+      <button id="btnPrintBack" data-i18n="cancel">Cancel</button>
+    </div>
+  </aside>
+</main>
+
+<footer id="statusbar">
+  <span id="statusText"></span>
+  <span id="memText"></span>
+  <span id="versionCorner">omaview-v5 · v0.5.0</span>
+</footer>
+
+<div id="jobs"></div>
+<div id="ctxMenu" class="hidden"></div>
+<div id="modal" class="hidden">
+  <div id="modalBox">
+    <div id="modalTitle"></div>
+    <div id="modalBody"></div>
+    <div id="modalBtns"></div>
+  </div>
+</div>
+<div id="printArea"></div>
+
+<script src="progress.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

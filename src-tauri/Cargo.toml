@@ -1,0 +1,19 @@
+[package]
+name = "omaview"
+version = "0.5.0"
+description = "OMA-View - fast image viewer (OneMoreApp)"
+authors = ["Bufflo"]
+edition = "2021"
+
+[lib]
+name = "omaview_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+omaview-core = { path = "../crates/omaview-core" }
